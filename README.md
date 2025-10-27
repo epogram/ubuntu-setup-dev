@@ -48,35 +48,6 @@ sudo apt update && sudo apt install unzip -y
 sudo apt install zip unzip -y
 sudo apt install -y ca-certificates curl gnupg lsb-release
 
-# Instala docker
-echo "🟢 Instalando docker"
-sudo apt update && sudo apt upgrade -y
-
-sudo apt install ca-certificates curl gnupg lsb-release -y
-
-sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-
-echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
-  https://download.docker.com/linux/ubuntu \
-  $(lsb_release -cs) stable" | \
-  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-
-sudo apt update
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
-
-sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)"
--o /usr/local/bin/docker-compose
-
-sudo chmod +x /usr/local/bin/docker-compose
-docker-compose --version
-sudo apt update
-sudo apt install docker-compose -y
-sudo systemctl start docker
-sudo systemctl status docker
-
 # Instala Java (OpenJDK 21.0.2)
 echo "🟢 Instalando Java (OpenJDK 21.0.2)"
 curl -s "https://get.sdkman.io" | bash
@@ -131,7 +102,6 @@ git clone git@github.com:azjob-ats/azjob-baas.git
 cd $HOME/workspace/azjob-web
 echo "📦 Instalando dependências Front-End..."
 npm install
-npm run dev
 
 # Instala dependências do projeto (Back-End)
 cd $HOME/workspace/azjob-baas
@@ -140,7 +110,33 @@ sudo apt install maven
 sudo docker-compose -f docker-compose-db.yml up -d
 sudo docker start postgres-db
 mvn clean install
-mvn spring-boot:run
+
+# Instala docker
+echo "🟢 Instalando docker"
+sudo apt update && sudo apt upgrade -y
+
+sudo apt install ca-certificates curl gnupg lsb-release -y
+
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+  https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+
+sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)"
+-o /usr/local/bin/docker-compose
+
+sudo chmod +x /usr/local/bin/docker-compose
+docker-compose --version
+sudo apt update
+sudo apt install docker-compose -y
 
 # Finalização
 echo "✅ Instalação concluída!"
