@@ -1,4 +1,4 @@
-#Gere a chave SSH (se ainda não fez)
+# 1. Gere a chave SSH (se ainda não fez)
 
 ssh-keygen -t ed25519 -C "admin@azjob.com.br"
 
