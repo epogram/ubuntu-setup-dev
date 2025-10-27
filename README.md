@@ -28,8 +28,15 @@ ssh -T git@github.com
 # 6. baixe o arquivo ou crie o arquivo setup-dev.sh
 Criar:
 ```sh
-mkdir setup-dev.sh
+nano setup-dev.sh
 ```
+Depois:
+
+**Pressione Ctrl + O → para salvar**
+
+**Pressione Enter → confirma o nome**
+
+**Pressione Ctrl + X → para sair**
 
 copie o conteudo do aquivo para dentro do [setup-dev.sh](https://raw.githubusercontent.com/azjob-ats/ubuntu-setup-dev/d504e726617abd9ed67b0ce4419b28ada374fede/setup-dev.sh?token=GHSAT0AAAAAADN77PTSQMA67RVJS2H2WP562H7WJVA)
 ```sh
