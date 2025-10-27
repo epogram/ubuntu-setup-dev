@@ -31,11 +31,6 @@ https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" |
 sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 sudo apt update
 
-# Configurações extras
-echo "⚙️ Configurando variáveis de ambiente..."
-echo "export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which javac))))" >> ~/.bashrc
-echo "export PATH=\$JAVA_HOME/bin:\$PATH" >> ~/.bashrc
-
 # Instala docker
 echo "🟢 Instalando docker"
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
