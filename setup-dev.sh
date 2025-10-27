@@ -10,42 +10,56 @@ sudo apt update && sudo apt upgrade -y
 
 # Instala dependências básicas
 echo "📦 Instalando utilitários essenciais..."
-sudo apt install -y curl wget git unzip zip ca-certificates gnupg lsb-release build-essential software-properties-common
+sudo apt update
+sudo apt update && sudo apt install unzip -y
+sudo apt install zip unzip -y
+sudo apt install -y ca-certificates curl gnupg lsb-release
 
 # Instala Java (OpenJDK 21.0.2)
 echo "🟢 Instalando Java (OpenJDK 21.0.2)"
 curl -s "https://get.sdkman.io" | bash
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-sdk version
-sdk list java
-sdk install java 21.0.2-tem
-sdk use java 21.0.2-tem
-sudo apt update && sudo apt upgrade -y
-sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg |
-sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 
-echo
-"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg]
-https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" |
-sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-sudo apt update
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+sdk version
+
+sdk list java
+
+sdk install java 21.0.2-tem
+
+sdk use java 21.0.2-tem
 
 # Instala docker
 echo "🟢 Instalando docker"
+sudo apt update && sudo apt upgrade -y
+
+sudo apt install ca-certificates curl gnupg lsb-release -y
+
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+  https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+
+sudo apt update
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+
 sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)"
 -o /usr/local/bin/docker-compose
+
 sudo chmod +x /usr/local/bin/docker-compose
 docker-compose --version
 sudo apt update
 sudo apt install docker-compose -y
-docker-compose --version
 sudo systemctl start docker
 sudo systemctl status docker
 
 # Instala Node.js (via NodeSource)
-echo "🟢 Instalando Node.js e npm..."
+echo "🟢 Instalando Node.js, git e npm..."
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
@@ -67,6 +81,9 @@ if [ ! -d "$HOME/workspace" ]; then
   mkdir -p "$HOME/workspace"
 fi
 cd $HOME/workspace
+git remote set-url origin git@github.com:azjob-ats/azjob-baas.git
+git remote set-url origin git@github.com:azjob-ats/azjob-web.git
+
 git clone https://github.com/azjob-ats/azjob-web.git
 git clone https://github.com/azjob-ats/azjob-baas.git
 
