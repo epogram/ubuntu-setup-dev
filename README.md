@@ -48,20 +48,6 @@ sudo apt update && sudo apt install unzip -y
 sudo apt install zip unzip -y
 sudo apt install -y ca-certificates curl gnupg lsb-release
 
-# Instala Java (OpenJDK 21.0.2)
-echo "🟢 Instalando Java (OpenJDK 21.0.2)"
-curl -s "https://get.sdkman.io" | bash
-
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-
-sdk version
-
-sdk list java
-
-sdk install java 21.0.2-tem
-
-sdk use java 21.0.2-tem
-
 # Instala docker
 echo "🟢 Instalando docker"
 sudo apt update && sudo apt upgrade -y
@@ -91,34 +77,55 @@ sudo apt install docker-compose -y
 sudo systemctl start docker
 sudo systemctl status docker
 
-# Instala Node.js (via NodeSource)
-echo "🟢 Instalando Node.js, git e npm..."
+# Instala Java (OpenJDK 21.0.2)
+echo "🟢 Instalando Java (OpenJDK 21.0.2)"
+curl -s "https://get.sdkman.io" | bash
+
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+sdk version
+
+sdk install java 21.0.2-tem
+
+sdk use java 21.0.2-tem
+
+# Instala Node.js (via NVM)
+echo "🟢 Instalando Node.js e npm..."
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 nvm --version
-nvm install 22
-nvm use 22
+nvm install 22.21.0
+nvm use 22.21.0
 node -v
 npm -v
 
 # Configura Git
 echo "🐙 Configurando Git..."
+git init
 git config --global user.name "Saulo McChelso"
 git config --global user.email "admin@azjob.com.br"
-git config --global core.editor "code --wait"
+
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+cat ~/.ssh/id_ed25519.pub
+ssh -T git@github.com
+
 
 # Clona projetos
 echo "📁 Clonando projeto do GitHub..."
+# Garante que a pasta ~/workspace exista
+
 if [ ! -d "$HOME/workspace" ]; then
+  echo "📂 Criando diretório ~/workspace..."
   mkdir -p "$HOME/workspace"
 fi
-cd $HOME/workspace
-git remote set-url origin git@github.com:azjob-ats/azjob-baas.git
-git remote set-url origin git@github.com:azjob-ats/azjob-web.git
 
-git clone https://github.com/azjob-ats/azjob-web.git
-git clone https://github.com/azjob-ats/azjob-baas.git
+# Entra na pasta
+cd "$HOME/workspace" || { echo "❌ Erro ao acessar ~/workspace"; exit 1; }
+
+git clone git@github.com:azjob-ats/azjob-web.git
+git clone git@github.com:azjob-ats/azjob-baas.git
 
 # Instala dependências do projeto (Front-End)
 cd $HOME/workspace/azjob-web
